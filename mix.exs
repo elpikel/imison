@@ -1,16 +1,23 @@
 defmodule Imison.MixProject do
   use Mix.Project
 
+  @version "0.1.0"
+  @source_url "https://github.com/elpikel/imison"
+
   def project do
     [
       app: :imison,
-      version: "0.1.0",
+      version: @version,
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
       elixirc_paths: elixirc_paths(Mix.env()),
       deps: deps(),
       aliases: aliases(),
       name: "Imison",
+      description:
+        "Error tracker that runs inside your Phoenix app: captures, groups and stores errors in your Postgres and serves a LiveView dashboard.",
+      source_url: @source_url,
+      package: package(),
       docs: docs()
     ]
   end
@@ -30,9 +37,18 @@ defmodule Imison.MixProject do
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_env), do: ["lib"]
 
+  defp package do
+    [
+      licenses: ["MIT"],
+      links: %{"GitHub" => @source_url},
+      files: ~w(lib priv .formatter.exs mix.exs README.md LICENSE)
+    ]
+  end
+
   defp docs do
     [
       main: "readme",
+      source_ref: "v#{@version}",
       extras: [
         "README.md",
         "guides/getting-started.md",
