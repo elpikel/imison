@@ -186,7 +186,7 @@ if Code.ensure_loaded?(Igniter) do
         body: """
         def up, do: Imison.Migration.up(version: #{Postgres.current_version()})
 
-        def down, do: Imison.Migration.down(version: #{Postgres.current_version()})
+        def down, do: Imison.Migration.down(version: #{Postgres.initial_version()})
         """,
         on_exists: :skip
       )

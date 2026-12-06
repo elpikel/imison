@@ -9,7 +9,8 @@ defmodule Imison.Install.ManualSteps do
     app_literal = inspect(app_name)
     app_dir = Atom.to_string(app_name)
     module_prefix = Macro.camelize(app_dir)
-    migration_version = Postgres.current_version()
+    current_version = Postgres.current_version()
+    initial_version = Postgres.initial_version()
     dashboard_path = Install.dashboard_path()
 
     """
@@ -47,8 +48,8 @@ defmodule Imison.Install.ManualSteps do
         defmodule #{module_prefix}.Repo.Migrations.AddImison do
           use Ecto.Migration
 
-          def up, do: Imison.Migration.up(version: #{migration_version})
-          def down, do: Imison.Migration.down(version: #{migration_version})
+          def up, do: Imison.Migration.up(version: #{current_version})
+          def down, do: Imison.Migration.down(version: #{initial_version})
         end
 
     7. lib/#{app_dir}_web/router.ex: import the macro after `use #{module_prefix}Web, :router`,
